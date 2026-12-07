@@ -409,6 +409,14 @@ _GENERIC_STOCK_NAME_BY_LANGUAGE = {
     "en": "Unnamed Stock",
     "ko": "미확인 종목",
 }
+_STOCK_NAME_KO_BY_CODE = {
+    "034020": "두산에너빌리티",
+    "034730": "SK",
+    "082740": "한화엔진",
+    "009540": "HD한국조선해양",
+    "300720": "한일시멘트",
+    "222800": "심텍",
+}
 
 _REPORT_LABELS: Dict[str, Dict[str, str]] = {
     "zh": {
