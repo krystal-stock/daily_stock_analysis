@@ -1934,11 +1934,11 @@ def _downgrade_buy_without_capital_flow(
         has_position = "持仓以关键支撑为风控线，资金流恢复前控制仓位。"
         confidence = "低"
     else:
-        advice = "Hold and watch"
-        reason = f"{status_text}; the buy call lacks capital-flow confirmation, so treat it as watch-only."
-        no_position = "Do not chase; wait for capital-flow recovery, support confirmation, or a valid breakout."
-        has_position = "Use key support as the risk line and keep position size controlled until capital flow recovers."
-        confidence = "Low"
+        advice = "관망"
+        reason = f"{status_text}. 매수 신호는 자금 흐름 확인이 부족하므로 관망으로 판단합니다."        
+        no_position = "추격 매수하지 말고 자금 흐름 회복, 지지선 확인 또는 유효한 돌파가 나타날 때까지 기다립니다."
+        has_position = "핵심 지지선을 위험 관리 기준으로 삼고, 자금 흐름이 회복될 때까지 보유 비중을 조절합니다."
+        confidence = "낮음"
 
     result.decision_type = "hold"
     result.confidence_level = confidence
