@@ -1379,12 +1379,18 @@ def get_signal_level(advice: Any, score: Any, language: Optional[str]) -> tuple[
 
 
 def get_localized_stock_name(value: Any, code: Any, language: Optional[str]) -> str:
-    """Return a localized stock name placeholder when the original name is missing."""
+    """Return a localized stock name or a Korean name mapped by stock code."""
     raw_text = str(value or "").strip()
+    normalized_language = normalize_report_language(language)
+    normalized_code = str(code or "").strip().split(".")[0]
+
+    if normalized_language == "ko" and normalized_code in _STOCK_NAME_KO_BY_CODE:
+        return _STOCK_NAME_KO_BY_CODE[normalized_code]
+
     if not _is_placeholder_stock_name(raw_text, code):
         return raw_text
-    return _GENERIC_STOCK_NAME_BY_LANGUAGE[normalize_report_language(language)]
 
+    return _GENERIC_STOCK_NAME_BY_LANGUAGE[normalized_language]
 
 def get_sentiment_label(score: int, language: Optional[str]) -> str:
     """Return localized sentiment label by score band."""
