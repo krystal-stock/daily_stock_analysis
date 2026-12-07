@@ -917,7 +917,7 @@ def _format_telegram_markdown_unprotected(content: str) -> str:
 def escape_telegram_non_link_markdown_chars(content: str) -> str:
     """Escape Telegram Markdown link metacharacters outside valid links."""
     return re.sub(
-        r'(?P<link>\[[^\]]+\]\([^)]+\))|[\[\]()]',
+        r'(?P<link>\[[^\]]+\]\([^)]+\))|[\[\]]',
         lambda match: match.group("link") or "\\" + match.group(),
         content,
     )
